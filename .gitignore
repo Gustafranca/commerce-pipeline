@@ -1,6 +1,12 @@
-data/
+/data/
 env/
 logs/
 .venv/
 # Cursor debug session logs (may embed docker compose output from other machines)
 .cursor/debug*.log
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local secrets (copy .env.example to .env)
+.env
