@@ -19,6 +19,29 @@ E-commerce data platform: batch ETL into a PostgreSQL warehouse, a REST API for 
 
 ---
 
+## Quick start
+
+```bash
+cp .env.example .env          # local dev credentials (edit the change-me values)
+docker compose up --build -d  # Postgres, Airflow, API and dashboard
+```
+
+Open the dashboard at http://localhost:30030 and the API docs at http://localhost:8000/docs.
+To load the sample warehouse (synthetic data) without running the ETL:
+
+```bash
+docker compose exec -T postgres psql -U etl_user -d etl_warehouse < backup.sql
+```
+
+The ETL DAG reads raw CSVs from `data/raw/` (mounted into Airflow, not versioned).
+More details: [docs/local-dev.md](docs/local-dev.md).
+
+### Data model
+
+![Warehouse entity relationships](docs/relacoes.png)
+
+---
+
 ## Data layer
 
 ### PostgreSQL 16
@@ -180,15 +203,17 @@ Workflow [`.github/workflows/build-push.yaml`](.github/workflows/build-push.yaml
 ## Repository map (by technology)
 
 ```text
-pipeline-commerce/
+commerce-pipeline/
 ├── etl/                    # Airflow DAGs, transform/validate/load, SQL DDL
 ├── backend/                # FastAPI app, staged promote, API tests
 ├── frontend/               # React + Vite + Tailwind SPA, nginx.conf
 ├── k8s/                    # Kustomize base/overlays, Helm values
 ├── gitops/argocd/          # Argo CD Application examples
 ├── .github/workflows/      # Container build and push
+├── notebooks/              # Exploratory analysis (analise.ipynb)
 ├── docker-compose.yml      # Local full stack
-└── docs/                   # Local dev and cluster access guides
+├── backup.sql              # Sample warehouse dump (synthetic data)
+└── docs/                   # Local dev guide, cluster access, ER diagram
 ```
 
 ---

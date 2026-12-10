@@ -7,6 +7,7 @@ Use Compose for day-to-day work on the API, UI, and database. You do not need Mi
 From the repository root:
 
 ```bash
+cp .env.example .env   # first time only
 docker compose up --build -d
 ```
 
